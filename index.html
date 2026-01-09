@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- 📱 iPHONE CRITICAL SETTINGS -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8b0000">
+
+<title>Only For You ❤️</title>
+
+<style>
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #ff5a5a, #6b0000);
+  color: #fff;
+  text-align: center;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+h1 {
+  font-size: 2.4em;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  padding: 26px;
+  margin-top: 25px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  animation: fade 0.6s ease;
+}
+
+input {
+  width: 85%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+button {
+  margin-top: 18px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ffd6d6, #ffb3b3);
+  color: #7a0000;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  font-size: 52px;
+  animation: pulse 1.4s infinite;
+}
+
+img {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 15px;
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 OPTIONAL MUSIC (replace link or remove) -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+
+<h1>Only For You ❤️</h1>
+<p>This isn’t a website. It’s a journey.</p>
+
+<button onclick="start()">Begin</button>
+
+<!-- 🔐 PASSWORD -->
+<div class="card hidden" id="lock">
+  <h2>🔐 Private</h2>
+  <p>Enter the word only we know</p>
+  <!-- ✏️ CUSTOM PASSWORD -->
+  <input id="pass">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- 🧩 PUZZLE 1 -->
+<div class="card hidden" id="p1">
+  <h2>🧩 Memory One</h2>
+  <p>Where did we first feel *us*?</p>
+  <!-- ✏️ CUSTOM ANSWER -->
+  <input id="a1">
+  <button onclick="next1()">Next</button>
+</div>
+
+<!-- ❤️ PUZZLE 2 -->
+<div class="card hidden" id="p2">
+  <h2>❤️ Memory Two</h2>
+  <p>Our special date (dd/mm)</p>
+  <!-- ✏️ CUSTOM ANSWER -->
+  <input id="a2">
+  <button onclick="next2()">Continue</button>
+</div>
+
+<!-- ⏳ COUNTDOWN -->
+<div class="card hidden" id="count">
+  <h2>⏳ Just a second…</h2>
+  <h1 id="timer">3</h1>
+</div>
+
+<!-- 📸 PHOTO -->
+<div class="card hidden" id="photo">
+  <h2>📸 Remember this?</h2>
+  <!-- ✏️ REPLACE IMAGE -->
+  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+  <button onclick="final()">Reveal My Heart</button>
+</div>
+
+<!-- 💍 FINAL -->
+<div class="card hidden" id="final">
+  <div class="heart">❤️</div>
+  <h2>My Answer Is Always You</h2>
+  <p style="text-align:left; line-height:1.7;">
+    <!-- ✏️ FINAL ESSAY -->
+    My love,<br><br>
+    Every step here was just a reflection of how deeply you are woven into my life.
+    You are my comfort, my excitement, my safest place.
+    <br><br>
+    I don’t want perfect moments. I want every moment — with you.
+    <br><br>
+    Will you choose me, today and always? 💍❤️
+  </p>
+</div>
+
+</div>
+
+<script>
+function start() {
+  document.getElementById("music").play();
+  document.getElementById("lock").classList.remove("hidden");
+}
+
+function unlock() {
+  // ✏️ CUSTOM PASSWORD
+  if (pass.value.toLowerCase() === "love") {
+    lock.classList.add("hidden");
+    p1.classList.remove("hidden");
+  } else alert("Try again ❤️");
+}
+
+function next1() {
+  // ✏️ CUSTOM ANSWER
+  if (a1.value.toLowerCase() === "home") {
+    p1.classList.add("hidden");
+    p2.classList.remove("hidden");
+  } else alert("Think again 💭");
+}
+
+function next2() {
+  // ✏️ CUSTOM DATE
+  if (a2.value === "14/02") {
+    p2.classList.add("hidden");
+    count.classList.remove("hidden");
+    let t = 3;
+    let i = setInterval(() => {
+      timer.innerText = --t;
+      if (t === 0) {
+        clearInterval(i);
+        count.classList.add("hidden");
+        photo.classList.remove("hidden");
+      }
+    }, 1000);
+  } else alert("Almost ❤️");
+}
+
+function final() {
+  photo.classList.add("hidden");
+  final.classList.remove("hidden");
+  for (let i = 0; i < 50; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
